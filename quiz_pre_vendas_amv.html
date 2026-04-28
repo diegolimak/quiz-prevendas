@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz — Pré-Vendas | Corretora Amor à Vida</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#1E3A5F;--blue:#1B7DC4;--light:#7EC8E3;--pale:#EAF5FB;--white:#fff;--text:#1a2a3a;--muted:#5a7a9a;--green:#22c55e;--red:#ef4444;--yellow:#f59e0b;--bg:#f0f7ff;--sdr:#1B7DC4;--coldcall:#0057a8;--coldmail:#f47920;--linkedin:#0077b5;--cadencia:#7b2d8b;--spin:#009847;--objecoes:#cc0000;--geral:#1a7a4a}
+  *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;background:var(--bg);min-height:100vh;color:var(--text);overflow-x:hidden}
+  .bg-deco{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+  .bg-blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.18}
+  .bg-blob:nth-child(1){width:700px;height:700px;background:var(--blue);top:-250px;right:-200px}
+  .bg-blob:nth-child(2){width:450px;height:450px;background:var(--light);bottom:-120px;left:-120px}
+  .bg-blob:nth-child(3){width:350px;height:350px;background:#7b2d8b;top:35%;left:45%;opacity:.07}
+  .wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:40px 24px 80px}
+  .header{text-align:center;margin-bottom:40px}
+  .brand{font-family:'Sora',sans-serif;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:8px;opacity:.8}
+  .quiz-title{font-family:'Sora',sans-serif;font-size:36px;font-weight:800;color:var(--navy);line-height:1.15;letter-spacing:-.03em}
+  .quiz-sub{font-size:15px;color:var(--muted);margin-top:10px;line-height:1.6}
+  .screen-card{background:var(--white);border-radius:28px;padding:52px 44px;text-align:center;box-shadow:0 16px 60px rgba(30,58,95,.12);position:relative;overflow:hidden}
+  .screen-card::before{content:'';position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,var(--navy),var(--blue),var(--light))}
+  .screen-icon{font-size:64px;margin-bottom:20px;display:block}
+  .screen-title{font-family:'Sora',sans-serif;font-size:30px;font-weight:800;color:var(--navy);letter-spacing:-.03em;margin-bottom:10px}
+  .screen-sub{font-size:15px;color:var(--muted);line-height:1.7;margin-bottom:32px;max-width:430px;margin-left:auto;margin-right:auto}
+  .name-screen{display:block}.name-screen.hide{display:none}
+  .name-label{font-size:13px;font-weight:700;color:var(--navy);letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px;display:block;text-align:left}
+  .name-input{width:100%;padding:18px 22px;border:2px solid rgba(30,58,95,.15);border-radius:14px;font-family:'Sora',sans-serif;font-size:18px;font-weight:600;color:var(--navy);background:var(--pale);outline:none;transition:border-color .2s,box-shadow .2s;text-align:center}
+  .name-input:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(27,125,196,.1);background:#fff}
+  .name-input::placeholder{color:var(--muted);font-weight:400;font-size:16px}
+  .name-error{color:var(--red);font-size:13px;font-weight:600;margin-top:8px;display:none;text-align:left}
+  .name-error.show{display:block}
+  .name-input-wrap{margin-bottom:28px}
+  .intro-screen{display:none}.intro-screen.show{display:block;animation:slideUp .4s cubic-bezier(.22,1,.36,1)}
+  .intro-name-badge{display:inline-block;background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;font-family:'Sora',sans-serif;font-size:15px;font-weight:700;padding:11px 28px;border-radius:50px;margin-bottom:20px}
+  .intro-pass-info{background:linear-gradient(135deg,#e8f8f0,#d4edda);border:1px solid #86efac;border-radius:14px;padding:15px 22px;margin-bottom:24px;font-size:14px;color:#166534;font-weight:600;display:flex;align-items:center;gap:10px;justify-content:center}
+  .intro-ops{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:28px}
+  .intro-op-chip{padding:8px 18px;border-radius:50px;font-size:13px;font-weight:700;color:#fff}
+  .intro-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px}
+  .intro-stat{background:var(--pale);border-radius:16px;padding:18px 14px}
+  .intro-stat-num{font-family:'Sora',sans-serif;font-size:30px;font-weight:800;color:var(--navy);margin-bottom:4px}
+  .intro-stat-label{font-size:12px;color:var(--muted);font-weight:500}
+  .filter-bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:28px}
+  .filter-chip{padding:7px 16px;border-radius:50px;font-size:12px;font-weight:700;border:2px solid rgba(30,58,95,.15);cursor:pointer;transition:all .2s;font-family:'Inter',sans-serif;background:var(--white);color:var(--navy)}
+  .filter-chip:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(30,58,95,.1)}
+  .filter-chip.active{color:#fff;border-color:transparent}
+  .filter-chip[data-op="all"].active{background:var(--navy)}
+  .filter-chip[data-op="sdr"].active{background:var(--sdr)}
+  .filter-chip[data-op="coldcall"].active{background:var(--coldcall)}
+  .filter-chip[data-op="coldmail"].active{background:var(--coldmail)}
+  .filter-chip[data-op="linkedin"].active{background:var(--linkedin)}
+  .filter-chip[data-op="cadencia"].active{background:var(--cadencia)}
+  .filter-chip[data-op="spin"].active{background:var(--spin)}
+  .filter-chip[data-op="objecoes"].active{background:var(--objecoes)}
+  .filter-chip[data-op="geral"].active{background:var(--geral)}
+  .btn-start{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;font-family:'Sora',sans-serif;font-size:16px;font-weight:700;padding:20px 56px;border:none;border-radius:50px;cursor:pointer;transition:all .25s;box-shadow:0 8px 28px rgba(27,125,196,.3)}
+  .btn-start:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(27,125,196,.4)}
+  .btn-cert{background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;font-family:'Sora',sans-serif;font-size:15px;font-weight:700;padding:18px 44px;border:none;border-radius:50px;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:10px;box-shadow:0 6px 24px rgba(34,197,94,.3)}
+  .btn-cert:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(34,197,94,.4)}
+  .btn-retry{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;font-family:'Sora',sans-serif;font-size:15px;font-weight:700;padding:18px 44px;border:none;border-radius:50px;cursor:pointer;transition:all .2s}
+  .btn-retry:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(27,125,196,.35)}
+  .btn-review{background:transparent;color:var(--navy);font-family:'Sora',sans-serif;font-size:14px;font-weight:600;padding:16px 28px;border:2px solid rgba(30,58,95,.2);border-radius:50px;cursor:pointer;transition:all .2s;margin-top:10px}
+  .btn-review:hover{border-color:var(--blue);color:var(--blue)}
+  .btn-print{width:100%;background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;font-family:'Sora',sans-serif;font-size:15px;font-weight:700;padding:18px;border:none;border-radius:14px;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:20px;box-shadow:0 6px 20px rgba(34,197,94,.3)}
+  .btn-print:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(34,197,94,.4)}
+  .btn-row{display:flex;flex-direction:column;align-items:center;gap:10px}
+  .progress-wrap{background:rgba(30,58,95,.08);border-radius:12px;padding:16px 20px;margin-bottom:28px;display:flex;align-items:center;gap:16px}
+  .progress-track{flex:1;height:6px;background:rgba(30,58,95,.12);border-radius:3px;overflow:hidden}
+  .progress-bar{height:100%;background:linear-gradient(90deg,var(--navy),var(--blue),var(--light));border-radius:3px;transition:width .5s cubic-bezier(.34,1.56,.64,1)}
+  .progress-label{font-family:'Sora',sans-serif;font-size:13px;font-weight:700;color:var(--navy);white-space:nowrap}
+  .mini-stats{display:flex;gap:12px;margin-bottom:24px;flex-wrap:wrap}
+  .mini-stat{background:var(--white);border-radius:12px;padding:10px 16px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--navy);box-shadow:0 2px 8px rgba(30,58,95,.07)}
+  .mini-stat-icon{font-size:16px}
+  .mini-stat-num{font-family:'Sora',sans-serif;font-size:16px;font-weight:800}
+  .mini-stat-num.green{color:var(--green)}.mini-stat-num.red{color:var(--red)}
+  .q-card{background:var(--white);border-radius:24px;box-shadow:0 8px 40px rgba(30,58,95,.10);overflow:hidden;animation:slideUp .4s cubic-bezier(.22,1,.36,1)}
+  @keyframes slideUp{from{opacity:0;transform:translateY(28px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+  .q-header{padding:28px 36px;position:relative;overflow:hidden}
+  .q-header::before{content:'';position:absolute;top:-40px;right:-40px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.08)}
+  .q-header::after{content:'';position:absolute;bottom:-60px;left:40px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.04)}
+  .q-header.hdr-sdr{background:linear-gradient(135deg,#0d4f87,var(--sdr))}
+  .q-header.hdr-coldcall{background:linear-gradient(135deg,#00336e,var(--coldcall))}
+  .q-header.hdr-coldmail{background:linear-gradient(135deg,#c05a10,var(--coldmail))}
+  .q-header.hdr-linkedin{background:linear-gradient(135deg,#005582,var(--linkedin))}
+  .q-header.hdr-cadencia{background:linear-gradient(135deg,#5a1a6e,var(--cadencia))}
+  .q-header.hdr-spin{background:linear-gradient(135deg,#006630,var(--spin))}
+  .q-header.hdr-objecoes{background:linear-gradient(135deg,#8b0000,var(--objecoes))}
+  .q-header.hdr-geral{background:linear-gradient(135deg,#104d30,var(--geral))}
+  .q-op-badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-bottom:12px;background:rgba(255,255,255,.18);color:rgba(255,255,255,.95);position:relative;z-index:1}
+  .q-num{font-family:'Sora',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:8px;position:relative;z-index:1}
+  .q-text{font-family:'Sora',sans-serif;font-size:19px;font-weight:700;color:#fff;line-height:1.4;position:relative;z-index:1}
+  .q-body{padding:28px 36px 32px}
+  .options{display:flex;flex-direction:column;gap:12px}
+  .opt-btn{width:100%;background:var(--pale);border:2px solid transparent;border-radius:14px;padding:16px 20px;text-align:left;font-family:'Inter',sans-serif;font-size:15px;font-weight:500;color:var(--text);cursor:pointer;display:flex;align-items:center;gap:14px;transition:all .2s ease;position:relative;overflow:hidden}
+  .opt-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(27,125,196,.06),transparent);opacity:0;transition:opacity .2s}
+  .opt-btn:hover:not(:disabled)::before{opacity:1}
+  .opt-btn:hover:not(:disabled){border-color:var(--blue);transform:translateX(4px);box-shadow:0 4px 16px rgba(27,125,196,.12)}
+  .opt-btn:disabled{cursor:default}
+  .opt-letter{width:32px;height:32px;border-radius:10px;background:rgba(30,58,95,.1);display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-size:13px;font-weight:700;color:var(--navy);flex-shrink:0;transition:all .2s}
+  .opt-btn.correct{background:#dcfce7;border-color:var(--green);transform:translateX(0) !important}
+  .opt-btn.correct .opt-letter{background:var(--green);color:#fff}
+  .opt-btn.wrong{background:#fee2e2;border-color:var(--red)}
+  .opt-btn.wrong .opt-letter{background:var(--red);color:#fff}
+  .opt-btn.dimmed{opacity:.4}
+  .feedback{margin-top:20px;border-radius:14px;padding:16px 20px;font-size:14px;line-height:1.7;display:none;animation:fadeIn .3s ease}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  .feedback.show{display:flex;gap:12px;align-items:flex-start}
+  .feedback.correct-fb{background:#dcfce7;color:#166534;border:1px solid #86efac}
+  .feedback.wrong-fb{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5}
+  .feedback-icon{font-size:20px;flex-shrink:0}
+  .feedback-text strong{display:block;font-weight:700;margin-bottom:2px}
+  .btn-next{margin-top:24px;width:100%;background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;font-family:'Sora',sans-serif;font-size:15px;font-weight:700;padding:18px 32px;border:none;border-radius:14px;cursor:pointer;display:none;align-items:center;justify-content:center;gap:8px;transition:all .2s}
+  .btn-next.show{display:flex;animation:fadeIn .3s ease}
+  .btn-next:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(27,125,196,.35)}
+  .result-screen{display:none;text-align:center}.result-screen.show{display:block;animation:slideUp .5s cubic-bezier(.22,1,.36,1)}
+  .result-emoji{font-size:72px;margin-bottom:20px;display:block;animation:bounce .6s cubic-bezier(.34,1.56,.64,1) .2s both}
+  @keyframes bounce{from{transform:scale(.3) rotate(-15deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+  .result-title{font-family:'Sora',sans-serif;font-size:30px;font-weight:800;color:var(--navy);margin-bottom:10px;letter-spacing:-.02em}
+  .result-sub{font-size:15px;color:var(--muted);margin-bottom:28px;line-height:1.65}
+  .score-big{font-family:'Sora',sans-serif;font-size:80px;font-weight:800;line-height:1;margin-bottom:6px;background:linear-gradient(135deg,var(--navy),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .score-label{font-size:14px;color:var(--muted);margin-bottom:24px;font-weight:500}
+  .status-badge{display:inline-flex;align-items:center;gap:10px;padding:14px 32px;border-radius:50px;font-family:'Sora',sans-serif;font-size:16px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-bottom:28px}
+  .status-badge.aprovado{background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;box-shadow:0 6px 24px rgba(34,197,94,.35)}
+  .status-badge.reprovado{background:linear-gradient(135deg,#dc2626,#ef4444);color:#fff;box-shadow:0 6px 24px rgba(239,68,68,.3)}
+  .result-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:32px}
+  .result-stat{background:var(--pale);border-radius:16px;padding:20px 16px}
+  .result-stat-num{font-family:'Sora',sans-serif;font-size:28px;font-weight:800;margin-bottom:4px}
+  .result-stat-num.g{color:var(--green)}.result-stat-num.r{color:var(--red)}.result-stat-num.b{color:var(--blue)}
+  .result-stat-label{font-size:12px;color:var(--muted);font-weight:500}
+  .op-breakdown{margin:24px 0;text-align:left}
+  .op-breakdown-title{font-family:'Sora',sans-serif;font-size:15px;font-weight:700;color:var(--navy);margin-bottom:14px;text-align:center}
+  .op-score-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(30,58,95,.07)}
+  .op-score-row:last-child{border-bottom:none}
+  .op-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+  .op-score-name{font-size:13.5px;font-weight:600;color:var(--navy);min-width:130px}
+  .op-score-bar-wrap{flex:1;height:8px;background:rgba(30,58,95,.1);border-radius:4px;overflow:hidden}
+  .op-score-bar{height:100%;border-radius:4px;transition:width .8s ease}
+  .op-score-pct{font-family:'Sora',sans-serif;font-size:13px;font-weight:700;min-width:40px;text-align:right}
+  .medal-bar{display:flex;gap:10px;justify-content:center;margin-bottom:28px;flex-wrap:wrap}
+  .medal{background:var(--pale);border-radius:50px;padding:8px 18px;font-size:13px;font-weight:600;color:var(--navy);display:flex;align-items:center;gap:6px}
+  .medal.earned{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff}
+  .result-message{background:var(--pale);border-radius:16px;padding:20px 24px;font-size:15px;line-height:1.7;color:var(--navy);margin-bottom:28px;border-left:4px solid var(--blue);text-align:left}
+  .review-section{display:none;margin-top:40px}.review-section.show{display:block;animation:slideUp .4s ease}
+  .review-title{font-family:'Sora',sans-serif;font-size:20px;font-weight:700;color:var(--navy);margin-bottom:20px}
+  .review-item{background:var(--white);border-radius:16px;padding:18px 22px;margin-bottom:10px;border-left:4px solid transparent;box-shadow:0 2px 12px rgba(30,58,95,.06)}
+  .review-item.correct-item{border-left-color:var(--green)}.review-item.wrong-item{border-left-color:var(--red)}
+  .review-q{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:8px}
+  .review-op{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;opacity:.7}
+  .review-a{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:flex-start;margin-bottom:3px}
+  .tag{font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;flex-shrink:0;margin-top:2px}
+  .tag-correct{background:#dcfce7;color:#166534}.tag-yours{background:#fee2e2;color:#991b1b}
+  .cert-preview-wrap{margin-top:32px;background:var(--white);border-radius:20px;padding:32px;box-shadow:0 12px 48px rgba(30,58,95,.14);border:2px solid rgba(201,168,76,.4)}
+  .cert-preview-title{font-family:'Sora',sans-serif;font-size:15px;font-weight:700;color:var(--navy);text-align:center;margin-bottom:20px;display:flex;align-items:center;justify-content:center;gap:8px}
+  .cert-mini{background:linear-gradient(135deg,#f8fbff,#eaf5fb);border-radius:14px;padding:28px 32px;border:1px solid rgba(27,125,196,.2);text-align:center;position:relative;overflow:hidden}
+  .cert-mini::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--navy),var(--blue),#C9A84C,var(--blue),var(--navy))}
+  .cert-mini-logo{font-family:'Sora',sans-serif;font-size:11px;font-weight:700;color:var(--blue);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;opacity:.8}
+  .cert-mini-h1{font-family:'Sora',sans-serif;font-size:22px;font-weight:800;color:var(--navy);margin-bottom:4px}
+  .cert-mini-who{font-size:13px;color:var(--muted);margin-bottom:12px}
+  .cert-mini-name{font-family:'Sora',sans-serif;font-size:24px;font-weight:800;color:var(--blue);margin-bottom:6px;letter-spacing:-.01em}
+  .cert-mini-line{height:2px;background:linear-gradient(90deg,transparent,rgba(27,125,196,.3),transparent);margin:10px auto;max-width:280px}
+  .cert-mini-desc{font-size:13px;color:var(--text);line-height:1.65;margin-bottom:14px}
+  .cert-mini-score{display:inline-block;background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;font-family:'Sora',sans-serif;font-size:18px;font-weight:800;padding:8px 24px;border-radius:50px;margin-bottom:12px}
+  .cert-mini-stamp{display:inline-block;border:2.5px solid #16a34a;border-radius:50px;padding:6px 18px;font-size:12px;font-weight:800;color:#16a34a;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
+  .cert-mini-footer{font-size:11px;color:var(--muted);display:flex;justify-content:space-between;margin-top:12px;padding-top:12px;border-top:1px solid rgba(30,58,95,.1)}
+  #certificateWrap{display:none}
+  @media print{body>*{display:none !important}#certificateWrap{display:block !important}@page{size:A4 landscape;margin:0}}
+  .certificate-page{width:297mm;height:210mm;position:relative;background:#fff;overflow:hidden;font-family:'Inter',sans-serif;display:flex;align-items:center;justify-content:center}
+  .cert-bg-top{position:absolute;top:0;left:0;right:0;height:20mm;background:linear-gradient(135deg,#1E3A5F 0%,#1B7DC4 100%)}
+  .cert-bg-bottom{position:absolute;bottom:0;left:0;right:0;height:20mm;background:linear-gradient(135deg,#1B7DC4 0%,#1E3A5F 100%)}
+  .cert-bg-left{position:absolute;left:0;top:0;bottom:0;width:16mm;background:linear-gradient(180deg,#1E3A5F 0%,#1B7DC4 100%)}
+  .cert-bg-right{position:absolute;right:0;top:0;bottom:0;width:16mm;background:linear-gradient(180deg,#1B7DC4 0%,#1E3A5F 100%)}
+  .cert-gold-top{position:absolute;top:20mm;left:16mm;right:16mm;height:2px;background:linear-gradient(90deg,transparent,#C9A84C,#F0D060,#C9A84C,transparent)}
+  .cert-gold-bot{position:absolute;bottom:20mm;left:16mm;right:16mm;height:2px;background:linear-gradient(90deg,transparent,#C9A84C,#F0D060,#C9A84C,transparent)}
+  .cert-orn{position:absolute;width:30mm;height:30mm;opacity:.3}
+  .cert-orn svg{width:100%;height:100%}
+  .cert-orn.tl{top:2mm;left:2mm}.cert-orn.tr{top:2mm;right:2mm;transform:scaleX(-1)}.cert-orn.bl{bottom:2mm;left:2mm;transform:scaleY(-1)}.cert-orn.br{bottom:2mm;right:2mm;transform:scale(-1,-1)}
+  .cert-content{position:relative;z-index:10;text-align:center;padding:26mm 32mm 24mm;width:100%}
+  .cert-issuer{font-size:9pt;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#1B7DC4;margin-bottom:3mm}
+  .cert-headline{font-size:10pt;font-weight:300;color:#5a7a9a;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4mm}
+  .cert-word{font-family:'Sora',sans-serif;font-size:38pt;font-weight:800;color:#1E3A5F;letter-spacing:-.02em;line-height:1;margin-bottom:5mm}
+  .cert-name{font-family:'Sora',sans-serif;font-size:27pt;font-weight:700;color:#1B7DC4;letter-spacing:-.01em;line-height:1.1;margin-bottom:5mm;padding:3mm 0;border-bottom:1.5px solid rgba(27,125,196,.25);border-top:1.5px solid rgba(27,125,196,.25);display:inline-block;min-width:170mm}
+  .cert-body{font-size:10pt;color:#3a5a7a;line-height:1.6;margin:5mm auto 0;max-width:210mm}
+  .cert-body strong{color:#1E3A5F;font-weight:700}
+  .cert-score-row{display:flex;align-items:center;justify-content:center;gap:12mm;margin:6mm 0 4mm}
+  .cert-pill{background:linear-gradient(135deg,#1E3A5F,#1B7DC4);color:#fff;border-radius:50px;padding:3mm 9mm;font-family:'Sora',sans-serif;font-size:13pt;font-weight:800}
+  .cert-pill-label{font-size:8pt;color:#5a7a9a;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+  .cert-stamp{position:absolute;right:30mm;bottom:30mm;border:3px solid #16a34a;border-radius:50%;width:22mm;height:22mm;display:flex;align-items:center;justify-content:center;flex-direction:column;font-family:'Sora',sans-serif;font-size:6.5pt;font-weight:800;color:#16a34a;text-transform:uppercase;letter-spacing:.04em;transform:rotate(-12deg);opacity:.85;z-index:12;text-align:center;line-height:1.3}
+  .cert-footer{position:absolute;bottom:23mm;left:0;right:0;display:flex;align-items:flex-end;justify-content:space-between;padding:0 30mm;z-index:10}
+  .cert-module-tag{font-size:7.5pt;color:#5a7a9a;text-transform:uppercase;letter-spacing:.06em}
+  .cert-sig-block{text-align:center}
+  .cert-sig-line{width:54mm;height:.4mm;background:#1E3A5F;margin:0 auto 2mm;opacity:.35}
+  .cert-sig-name{font-family:'Sora',sans-serif;font-size:8pt;font-weight:700;color:#1E3A5F;letter-spacing:.04em}
+  .cert-sig-role{font-size:7pt;color:#5a7a9a;margin-top:1mm}
+  .cert-date-block{text-align:right}
+  .cert-date-label{font-size:7.5pt;color:#5a7a9a;text-transform:uppercase;letter-spacing:.06em;margin-bottom:1mm}
+  .cert-date-value{font-family:'Sora',sans-serif;font-size:9pt;font-weight:700;color:#1E3A5F}
+  @media(max-width:600px){.screen-card{padding:36px 24px}.q-header{padding:22px 24px}.q-body{padding:20px 22px 24px}.q-text{font-size:17px}.opt-btn{font-size:14px;padding:14px 16px}.intro-stats,.result-stats{grid-template-columns:1fr 1fr}.score-big{font-size:60px}.quiz-title,.screen-title,.result-title{font-size:26px}.filter-bar{gap:6px}.filter-chip{font-size:11px;padding:6px 12px}}
+</style>
+</head>
+<body>
+
+<!-- CERTIFICADO PARA IMPRESSÃO -->
+<div id="certificateWrap">
+  <div class="certificate-page">
+    <div class="cert-bg-top"></div><div class="cert-bg-bottom"></div>
+    <div class="cert-bg-left"></div><div class="cert-bg-right"></div>
+    <div class="cert-gold-top"></div><div class="cert-gold-bot"></div>
+    <div class="cert-orn tl"><svg viewBox="0 0 100 100" fill="none"><path d="M8 8 L8 55 Q8 8 55 8 Z" fill="#C9A84C" opacity=".7"/><path d="M8 8 L8 75 Q8 8 75 8 Z" fill="#C9A84C" opacity=".4"/><path d="M8 8 L8 92 Q8 8 92 8 Z" fill="#C9A84C" opacity=".2"/><circle cx="8" cy="8" r="4" fill="#C9A84C"/><circle cx="8" cy="8" r="9" stroke="#C9A84C" stroke-width="1.5" fill="none" opacity=".5"/></svg></div>
+    <div class="cert-orn tr"><svg viewBox="0 0 100 100" fill="none"><path d="M8 8 L8 55 Q8 8 55 8 Z" fill="#C9A84C" opacity=".7"/><path d="M8 8 L8 75 Q8 8 75 8 Z" fill="#C9A84C" opacity=".4"/><path d="M8 8 L8 92 Q8 8 92 8 Z" fill="#C9A84C" opacity=".2"/><circle cx="8" cy="8" r="4" fill="#C9A84C"/><circle cx="8" cy="8" r="9" stroke="#C9A84C" stroke-width="1.5" fill="none" opacity=".5"/></svg></div>
+    <div class="cert-orn bl"><svg viewBox="0 0 100 100" fill="none"><path d="M8 8 L8 55 Q8 8 55 8 Z" fill="#C9A84C" opacity=".7"/><path d="M8 8 L8 75 Q8 8 75 8 Z" fill="#C9A84C" opacity=".4"/><path d="M8 8 L8 92 Q8 8 92 8 Z" fill="#C9A84C" opacity=".2"/><circle cx="8" cy="8" r="4" fill="#C9A84C"/><circle cx="8" cy="8" r="9" stroke="#C9A84C" stroke-width="1.5" fill="none" opacity=".5"/></svg></div>
+    <div class="cert-orn br"><svg viewBox="0 0 100 100" fill="none"><path d="M8 8 L8 55 Q8 8 55 8 Z" fill="#C9A84C" opacity=".7"/><path d="M8 8 L8 75 Q8 8 75 8 Z" fill="#C9A84C" opacity=".4"/><path d="M8 8 L8 92 Q8 8 92 8 Z" fill="#C9A84C" opacity=".2"/><circle cx="8" cy="8" r="4" fill="#C9A84C"/><circle cx="8" cy="8" r="9" stroke="#C9A84C" stroke-width="1.5" fill="none" opacity=".5"/></svg></div>
+    <div class="cert-content">
+      <div class="cert-issuer">Corretora Amor à Vida</div>
+      <div class="cert-headline">Programa de Treinamento Interno · Certifica que</div>
+      <div class="cert-word">CERTIFICADO</div>
+      <div class="cert-name" id="certName">—</div>
+      <div class="cert-body">
+        concluiu com aprovação o <strong>Treinamento de Pré-Vendas — SDR, BDR, Cold Call, Cadência e Objeções</strong>,<br>
+        demonstrando domínio das técnicas de prospecção ativa, qualificação de leads<br>e agendamento de reuniões do time comercial da Corretora Amor à Vida.
+      </div>
+      <div class="cert-score-row">
+        <div><div class="cert-pill-label">Nota Final</div><div class="cert-pill" id="certScore">—</div></div>
+        <div><div class="cert-pill-label">Acertos</div><div class="cert-pill" id="certAcertos">—</div></div>
+        <div><div class="cert-pill-label">Mínimo Exigido</div><div class="cert-pill">70%</div></div>
+      </div>
+    </div>
+    <div class="cert-stamp">✓<br>APROVADO(A)</div>
+    <div class="cert-footer">
+      <div class="cert-module-tag">Pré-Vendas · SDR &amp; BDR · SUSEP nº 202005903</div>
+      <div class="cert-sig-block">
+        <div class="cert-sig-line"></div>
+        <div class="cert-sig-name">Leandro Humberto</div>
+        <div class="cert-sig-role">Instrutor · Treinamento de Pré-Vendas</div>
+      </div>
+      <div class="cert-date-block">
+        <div class="cert-date-label">Emitido em</div>
+        <div class="cert-date-value" id="certDate">—</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ UI -->
+<div class="bg-deco"><div class="bg-blob"></div><div class="bg-blob"></div><div class="bg-blob"></div></div>
+
+<div class="wrap">
+  <div class="header">
+    <div class="brand">Corretora Amor à Vida · Treinamento</div>
+    <h1 class="quiz-title">Quiz — Pré-Vendas</h1>
+    <p class="quiz-sub">SDR · BDR · Cold Call · Cadência · SPIN · Objeções</p>
+  </div>
+
+  <!-- STEP 1: NOME -->
+  <div class="name-screen" id="nameScreen">
+    <div class="screen-card">
+      <span class="screen-icon">👋</span>
+      <h2 class="screen-title">Antes de começar…</h2>
+      <p class="screen-sub">Informe seu nome completo. Ele aparecerá no certificado de conclusão caso você seja aprovado(a) com nota igual ou superior a 70%.</p>
+      <div class="name-input-wrap">
+        <label class="name-label" for="nameInput">Seu nome completo</label>
+        <input type="text" id="nameInput" class="name-input" placeholder="Ex: Maria Silva Santos" autocomplete="name" onkeydown="if(event.key==='Enter')confirmName()"/>
+        <div class="name-error" id="nameError">⚠️ Por favor, informe seu nome completo (nome e sobrenome).</div>
+      </div>
+      <button class="btn-start" onclick="confirmName()">Continuar →</button>
+    </div>
+  </div>
+
+  <!-- STEP 2: INTRO -->
+  <div class="intro-screen" id="introScreen">
+    <div class="screen-card">
+      <span class="screen-icon">📞</span>
+      <div class="intro-name-badge" id="introNameBadge">Olá! 👋</div>
+      <h2 class="screen-title" style="font-size:26px">Pronto(a) para o desafio?</h2>
+      <p class="screen-sub">20 perguntas sobre SDR, BDR, cold call, cadência, SPIN e objeções do treinamento de pré-vendas.</p>
+      <div class="intro-pass-info"><span style="font-size:20px">🎯</span><span>Nota mínima para aprovação: <strong>70%</strong> — aprovados recebem certificado para imprimir!</span></div>
+      <div class="intro-ops">
+        <span class="intro-op-chip" style="background:var(--sdr)">📊 SDR &amp; BDR</span>
+        <span class="intro-op-chip" style="background:var(--coldcall)">📞 Cold Call</span>
+        <span class="intro-op-chip" style="background:var(--coldmail)">📧 Cold Mail</span>
+        <span class="intro-op-chip" style="background:var(--linkedin)">💼 LinkedIn</span>
+        <span class="intro-op-chip" style="background:var(--cadencia)">🔁 Cadência</span>
+        <span class="intro-op-chip" style="background:var(--spin)">🔍 SPIN</span>
+        <span class="intro-op-chip" style="background:var(--objecoes)">🛡️ Objeções</span>
+      </div>
+      <div class="intro-stats">
+        <div class="intro-stat"><div class="intro-stat-num">20</div><div class="intro-stat-label">Perguntas</div></div>
+        <div class="intro-stat"><div class="intro-stat-num">7</div><div class="intro-stat-label">Temas</div></div>
+        <div class="intro-stat"><div class="intro-stat-num">~10</div><div class="intro-stat-label">Minutos</div></div>
+      </div>
+      <div style="margin-bottom:28px">
+        <p style="font-size:13px;color:var(--muted);font-weight:600;margin-bottom:14px;text-transform:uppercase;letter-spacing:.06em">Filtrar por tema (opcional)</p>
+        <div class="filter-bar">
+          <button class="filter-chip active" data-op="all"      onclick="setFilter('all',this)">🎯 Todos</button>
+          <button class="filter-chip" data-op="sdr"      onclick="setFilter('sdr',this)"      style="border-color:var(--sdr);color:var(--sdr)">SDR &amp; BDR</button>
+          <button class="filter-chip" data-op="coldcall" onclick="setFilter('coldcall',this)" style="border-color:var(--coldcall);color:var(--coldcall)">Cold Call</button>
+          <button class="filter-chip" data-op="coldmail" onclick="setFilter('coldmail',this)" style="border-color:var(--coldmail);color:var(--coldmail)">Cold Mail</button>
+          <button class="filter-chip" data-op="linkedin" onclick="setFilter('linkedin',this)" style="border-color:var(--linkedin);color:var(--linkedin)">LinkedIn</button>
+          <button class="filter-chip" data-op="cadencia" onclick="setFilter('cadencia',this)" style="border-color:var(--cadencia);color:var(--cadencia)">Cadência</button>
+          <button class="filter-chip" data-op="spin"     onclick="setFilter('spin',this)"     style="border-color:var(--spin);color:var(--spin)">SPIN</button>
+          <button class="filter-chip" data-op="objecoes" onclick="setFilter('objecoes',this)" style="border-color:var(--objecoes);color:var(--objecoes)">Objeções</button>
+          <button class="filter-chip" data-op="geral"    onclick="setFilter('geral',this)"    style="border-color:var(--geral);color:var(--geral)">Geral</button>
+        </div>
+      </div>
+      <button class="btn-start" onclick="startQuiz()">Começar Quiz →</button>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quizScreen" style="display:none">
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-bar" id="progressBar" style="width:0%"></div></div>
+      <div class="progress-label" id="progressLabel">1 / 20</div>
+    </div>
+    <div class="mini-stats">
+      <div class="mini-stat"><span class="mini-stat-icon">✅</span><span class="mini-stat-num green" id="countCorrect">0</span><span style="color:var(--muted)">certas</span></div>
+      <div class="mini-stat"><span class="mini-stat-icon">❌</span><span class="mini-stat-num red" id="countWrong">0</span><span style="color:var(--muted)">erradas</span></div>
+      <div class="mini-stat"><span class="mini-stat-icon">🔥</span><span class="mini-stat-num" id="streakCount" style="color:var(--yellow)">0</span><span style="color:var(--muted)">sequência</span></div>
+    </div>
+    <div class="q-card" id="qCard">
+      <div class="q-header" id="qHeader">
+        <div class="q-op-badge" id="qBadge"></div>
+        <div class="q-num" id="qNum"></div>
+        <div class="q-text" id="qText"></div>
+      </div>
+      <div class="q-body">
+        <div class="options" id="optionsList"></div>
+        <div class="feedback" id="feedback">
+          <span class="feedback-icon" id="fbIcon"></span>
+          <div class="feedback-text" id="fbText"></div>
+        </div>
+        <button class="btn-next" id="btnNext" onclick="nextQuestion()">Próxima pergunta →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULTADO -->
+  <div class="result-screen" id="resultScreen">
+    <div class="screen-card" style="text-align:center">
+      <span class="result-emoji" id="resultEmoji">🎉</span>
+      <h2 class="result-title" id="resultTitle"></h2>
+      <p class="result-sub" id="resultSub"></p>
+      <div class="score-big" id="scorePct"></div>
+      <div class="score-label" id="scoreLabel"></div>
+      <div id="statusBadgeWrap" style="margin-bottom:8px"></div>
+      <div class="result-stats">
+        <div class="result-stat"><div class="result-stat-num g" id="resCorrect">0</div><div class="result-stat-label">Corretas</div></div>
+        <div class="result-stat"><div class="result-stat-num r" id="resWrong">0</div><div class="result-stat-label">Erradas</div></div>
+        <div class="result-stat"><div class="result-stat-num b" id="resStreak">0</div><div class="result-stat-label">Maior sequência</div></div>
+      </div>
+      <div class="op-breakdown">
+        <div class="op-breakdown-title">📊 Desempenho por Tema</div>
+        <div id="opBreakdown"></div>
+      </div>
+      <div class="medal-bar" id="medalBar"></div>
+      <div class="result-message" id="resultMessage"></div>
+      <div class="btn-row">
+        <div id="certBtnWrap"></div>
+        <button class="btn-retry" onclick="retryQuiz()">🔄 Tentar Novamente</button>
+        <button class="btn-review" onclick="toggleReview()">📋 Ver Gabarito</button>
+      </div>
+    </div>
+
+    <div class="cert-preview-wrap" id="certPreviewWrap" style="display:none">
+      <div class="cert-preview-title">🏆 Prévia do seu Certificado</div>
+      <div class="cert-mini">
+        <div class="cert-mini-logo">Corretora Amor à Vida</div>
+        <div class="cert-mini-h1">CERTIFICADO</div>
+        <div class="cert-mini-who">Certificamos que</div>
+        <div class="cert-mini-name" id="previewName">—</div>
+        <div class="cert-mini-line"></div>
+        <div class="cert-mini-desc">concluiu com aprovação o <strong>Treinamento de Pré-Vendas — SDR, BDR, Cold Call, Cadência e Objeções</strong>, demonstrando domínio das técnicas de prospecção ativa e qualificação de leads.</div>
+        <div class="cert-mini-score" id="previewScore">—</div>
+        <div><div class="cert-mini-stamp">✓ Aprovado(a)</div></div>
+        <div class="cert-mini-footer"><span id="previewDate">—</span><span>SUSEP nº 202005903</span></div>
+      </div>
+      <button class="btn-print" onclick="window.print()">🖨️ Imprimir Certificado (A4 Paisagem)</button>
+    </div>
+
+    <div class="review-section" id="reviewSection">
+      <div class="review-title">📋 Gabarito Completo</div>
+      <div id="reviewList"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const ALL_QUESTIONS=[
+  {op:'sdr',opLabel:'📊 SDR & BDR',q:'Qual é a principal diferença entre SDR e BDR na estrutura de pré-vendas?',opts:['SDR qualifica leads inbound; BDR prospecta ativamente via outbound.','SDR fecha vendas; BDR apenas prospecta.','BDR usa CRM; SDR usa planilhas.','SDR e BDR fazem exatamente a mesma função.'],correct:0,explain:'O SDR qualifica leads que chegam pelos canais digitais (inbound). O BDR prospecta ativamente via cold call, LinkedIn e e-mail (outbound).'},
+  {op:'sdr',opLabel:'📊 SDR & BDR',q:'Qual é o principal KPI — entrega esperada — de um BDR ou SDR?',opts:['Volume de ligações por dia.','Reuniões qualificadas agendadas com o consultor.','Número de e-mails enviados por semana.','Taxa de fechamento de contratos.'],correct:1,explain:'O BDR e o SDR não fecham vendas — entregam reuniões qualificadas para o consultor. Esse é o KPI principal que mede a qualidade do trabalho de pré-vendas.'},
+  {op:'sdr',opLabel:'📊 SDR & BDR',q:'O que significa SQL no funil de pré-vendas?',opts:['Sistema de Qualificação de Ligações.','Sales Query List — lista de leads a contatar.','Sales Qualified Lead — lead qualificado com reunião agendada.','Standard Qualification Loop — processo de aprovação interna.'],correct:2,explain:'SQL (Sales Qualified Lead) é o lead qualificado com perfil e dor real, para quem foi agendada uma reunião com o consultor comercial.'},
+  {op:'sdr',opLabel:'📊 SDR & BDR',q:'Por que o BDR NÃO deve apresentar a proposta comercial durante a cold call?',opts:['Porque não tem acesso às tabelas de preço.','Porque o lead não tem tempo para ouvir preços.','Porque o CRM não permite registrar propostas na fase de prospecção.','Porque apresentar proposta é papel do consultor — o BDR vende a reunião, não o plano.'],correct:3,explain:'O BDR é um vendedor de reuniões qualificadas. Antecipar a proposta compromete a conversão e tira o papel estratégico do consultor.'},
+  {op:'coldcall',opLabel:'📞 Cold Call',q:'Nos primeiros segundos de uma cold call, qual erro derruba mais a taxa de atendimento?',opts:['Tom de voz robótico, energia baixa e falta de entusiasmo.','Usar o nome do cliente na abertura.','Ligar dentro do horário comercial.','Mencionar o nome da empresa no início.'],correct:0,explain:'Os primeiros segundos são decisivos. Tom robótico, energia baixa e falta de entusiasmo fazem o lead desligar imediatamente. O sorriso na voz é obrigatório.'},
+  {op:'coldcall',opLabel:'📞 Cold Call',q:'Na abertura do script da Amor à Vida, qual é o objetivo da frase "Inclusive te enviei um e-mail na segunda-feira"?',opts:['Confirmar que o lead leu o e-mail.','Criar continuidade e reduzir a resistência inicial ao contato.','Verificar se o e-mail caiu no spam.','Apresentar a proposta de forma antecipada.'],correct:1,explain:'Mesmo que o lead não tenha visto o e-mail, a frase cria sensação de continuidade — não é um contato completamente frio. Reduz a resistência e justifica a ligação.'},
+  {op:'coldcall',opLabel:'📞 Cold Call',q:'Qual canal de prospecção tende a ter a maior taxa de conversão para agendamento de reuniões?',opts:['E-mail frio (cold mail).','LinkedIn.','Cold call (ligação fria).','WhatsApp.'],correct:2,explain:'A cold call tem a maior taxa de conversão porque permite contato direto, em tempo real, com o decisor. E-mail e LinkedIn são essenciais para aquecimento e cadência.'},
+  {op:'coldcall',opLabel:'📞 Cold Call',q:'Na técnica OU/OU para marcar a reunião, qual é a regra fundamental?',opts:['Perguntar "Quando você pode?" para dar liberdade ao lead.','Deixar o lead escolher o canal (vídeo ou presencial).','Confirmar a reunião somente por e-mail no dia anterior.','Sempre oferecer duas opções concretas de data/horário, nunca perguntar abertamente.'],correct:3,explain:'A técnica OU/OU nunca pergunta "quando você pode?" — isso entrega o controle ao lead. Sempre ofereça duas opções concretas: "terça ou quarta?", "manhã ou tarde?", "14h30 ou 16h?".'},
+  {op:'coldmail',opLabel:'📧 Cold Mail',q:'Qual é a estrutura correta de um cold mail de alta conversão?',opts:['AIDA: assunto curto orientado a valor + abertura personalizada + prova social + CTA único.','Assunto longo + lista de preços + múltiplos links.','Apresentação completa da empresa + currículo do BDR + proposta de reunião.','Cópia do script de cold call adaptado para texto corrido.'],correct:0,explain:'Cold mail eficaz usa AIDA: Atenção (assunto curto), Interesse (problema do cliente), Desejo (prova social), Ação (CTA único — reunião em data e horário específicos).'},
+  {op:'coldmail',opLabel:'📧 Cold Mail',q:'O que é um e-mail de break-up no contexto de uma cadência de prospecção?',opts:['Um e-mail agressivo cobrando resposta urgente do lead.','Um e-mail elegante de encerramento, abrindo porta para futura retomada.','Um e-mail de proposta final com desconto exclusivo.','Um e-mail automático disparado pelo CRM sem personalização.'],correct:1,explain:'O break-up é o e-mail final da cadência — elegante, sem pressão, deixando a porta aberta. É o último touchpoint antes de marcar o lead como "Perdido (Sem Contato)".'},
+  {op:'linkedin',opLabel:'💼 LinkedIn',q:'Qual é o erro mais comum ao prospectar via LinkedIn que reduz a taxa de resposta?',opts:['Curtir posts do prospect antes de conectar.','Enviar mensagem de conexão personalizada com contexto.','Pedir reunião no primeiro contato, sem aquecimento prévio.','Comentar autenticamente no post do prospect.'],correct:2,explain:'Pedir reunião no primeiro contato é o principal erro no LinkedIn. O prospect precisa de pelo menos 1–2 interações de valor antes do pedido direto.'},
+  {op:'linkedin',opLabel:'💼 LinkedIn',q:'Na sequência de prospecção pelo LinkedIn, qual é a ordem correta dos passos?',opts:['Pedir conexão → curtir post → mensagem com CTA.','Enviar mensagem direta → pedir conexão → ligar no dia seguinte.','Conectar sem nota → enviar proposta → ligar para fechar.','Curtir/comentar post → pedir conexão com nota → mensagem com CTA após aceite.'],correct:3,explain:'A ordem correta é: interação autêntica (curtir/comentar) → pedido de conexão com nota personalizada → mensagem com CTA após aceite. Isso cria familiaridade antes do pedido.'},
+  {op:'cadencia',opLabel:'🔁 Cadência',q:'No fluxo de cadência outbound de 11 dias, o que acontece no Dia 1?',opts:['Pesquisa sobre o lead + e-mail personalizado + adição no LinkedIn com nota.','Cold call + e-mail de pressão para resposta urgente.','Apenas disparo de e-mail automático pelo CRM.','Ligação fria sem pesquisa prévia sobre o lead.'],correct:0,explain:'O Dia 1 é de preparação e primeiro toque: pesquisar o lead, enviar e-mail personalizado e adicionar no LinkedIn com nota. Sem pesquisa, o contato fica genérico e perde conversão.'},
+  {op:'cadencia',opLabel:'🔁 Cadência',q:'Qual é o principal benefício de padronizar a cadência de contatos em pré-vendas?',opts:['Reduzir o número de ligações necessárias por dia.','Transformar o processo em algo repetível e mensurável — saindo do talento individual.','Substituir o uso do CRM por planilhas.','Garantir que todos os leads recebam proposta de preço ao final da cadência.'],correct:1,explain:'Cadência padronizada move o foco de "talento e carisma" para "sistema repetível". Permite testar variáveis, identificar gargalos e melhorar conversão com base em dados.'},
+  {op:'cadencia',opLabel:'🔁 Cadência',q:'Qual é a meta diária de referência para um BDR em prospecção ativa?',opts:['10 ligações e 5 e-mails personalizados.','30 ligações e 10 e-mails.','60 ligações e 20 e-mails personalizados.','100 ligações e 50 e-mails em massa.'],correct:2,explain:'A meta de referência é 60 ligações + 20 e-mails personalizados por dia, resultando em 2 reuniões/dia, 10/semana e cerca de 480 reuniões qualificadas por ano.'},
+  {op:'spin',opLabel:'🔍 SPIN Selling',q:'O que significa a letra "I" no método SPIN Selling?',opts:['Interesse — perguntas para descobrir interesse no produto.','Informação — coleta de dados básicos do lead.','Intenção — quando o lead pretende comprar.','Implicação — perguntas que exploram as consequências negativas do problema.'],correct:3,explain:'O "I" de SPIN é Implicação. São as perguntas mais poderosas do método — ampliam a dor ao conectar o problema a impactos de negócio: perda de receita, sobrecarga do RH, insatisfação da equipe.'},
+  {op:'spin',opLabel:'🔍 SPIN Selling',q:'Por que pular de Problema (P) direto para a solução é um erro grave no SPIN?',opts:['Porque o lead ainda não verbalizou urgência — sem Implicação, a dor não está amplificada.','Porque viola a política da empresa.','Porque o lead pode desligar o telefone nesse momento.','Porque o script oficial não permite essa sequência.'],correct:0,explain:'Sem perguntas de Implicação, o lead reconhece o problema mas não sente urgência real. A etapa "I" transforma necessidade implícita em necessidade explícita — o gatilho para a decisão.'},
+  {op:'spin',opLabel:'🔍 SPIN Selling',q:'No SPIN Selling, quem deve falar mais durante a fase de investigação?',opts:['O BDR — precisa explicar todos os benefícios do produto.','O lead — o objetivo é que ele verbalize suas próprias dores e necessidades.','Ambos devem falar em igual proporção.','O gerente de pré-vendas que monitora a ligação em tempo real.'],correct:1,explain:'A filosofia central do SPIN: não afirmar o problema do lead, mas perguntá-lo para que ele mesmo o verbalize. Quanto mais o lead fala, mais engajado e mais informações o BDR obtém.'},
+  {op:'objecoes',opLabel:'🛡️ Objeções',q:'Quando o lead diz "Já tenho corretora", qual é a resposta estratégica correta?',opts:['"Então você não precisa de nós." e encerra a ligação.','"Sua corretora atual não oferece o que a Amor à Vida oferece."','"Não substituo — ofereço segunda opinião sem compromisso. Às vezes dá cobertura melhor pelo mesmo valor."','"Quando vai vencer o contrato atual para planejarmos a troca?"'],correct:2,explain:'A resposta certa acolhe sem discutir, posiciona a Amor à Vida como segunda opinião e mantém a porta aberta. Reduz resistência e mantém o lead no processo de qualificação.'},
+  {op:'objecoes',opLabel:'🛡️ Objeções',q:'Quando o lead diz "Não passo dados por telefone", como o BDR deve responder?',opts:['"Então não tem como continuar a conversa, infelizmente."','"Pode me mandar os dados por WhatsApp então?"','Transferir imediatamente para o consultor resolver a objeção.','"Compreendo — não preciso de dados agora, só de 20 minutos para mostrar como posso ajudar. Podemos marcar?"'],correct:3,explain:'A resposta certa acolhe a preocupação com segurança sem forçar dados, e redireciona para o único objetivo do BDR: a reunião de 20 minutos. Dados são coletados pelo consultor.'},
+];
+
+const OP_COLORS={sdr:'#1B7DC4',coldcall:'#0057a8',coldmail:'#f47920',linkedin:'#0077b5',cadencia:'#7b2d8b',spin:'#009847',objecoes:'#cc0000',geral:'#1a7a4a'};
+const OP_NAMES={sdr:'SDR & BDR',coldcall:'Cold Call',coldmail:'Cold Mail',linkedin:'LinkedIn',cadencia:'Cadência',spin:'SPIN Selling',objecoes:'Objeções',geral:'Geral'};
+const PASS=70;
+
+let participantName='',current=0,correct=0,wrong=0,streak=0,maxStreak=0;
+let answered=false,activeFilter='all',shuffledQ=[],userAnswers=[],opStats={};
+
+function shuffle(a){return[...a].sort(()=>Math.random()-.5)}
+
+function confirmName(){
+  const v=document.getElementById('nameInput').value.trim();
+  if(v.split(' ').filter(x=>x).length<2||v.length<5){
+    document.getElementById('nameError').classList.add('show');
+    document.getElementById('nameInput').focus();return;
+  }
+  document.getElementById('nameError').classList.remove('show');
+  participantName=v;
+  document.getElementById('nameScreen').classList.add('hide');
+  document.getElementById('introNameBadge').textContent=`Olá, ${v.split(' ')[0]}! 👋`;
+  const is=document.getElementById('introScreen');
+  is.style.display='block';is.classList.add('show');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function setFilter(op,btn){
+  activeFilter=op;
+  document.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function startQuiz(){
+  const pool=activeFilter==='all'?ALL_QUESTIONS:ALL_QUESTIONS.filter(q=>q.op===activeFilter);
+  shuffledQ=shuffle(pool);
+  userAnswers=new Array(shuffledQ.length).fill(null);
+  current=0;correct=0;wrong=0;streak=0;maxStreak=0;opStats={};
+  shuffledQ.forEach(q=>{if(!opStats[q.op])opStats[q.op]={c:0,t:0};opStats[q.op].t++;});
+  const is=document.getElementById('introScreen');
+  is.classList.remove('show');is.style.display='none';
+  document.getElementById('quizScreen').style.display='block';
+  renderQuestion();
+}
+
+function renderQuestion(){
+  answered=false;
+  const q=shuffledQ[current],total=shuffledQ.length;
+  document.getElementById('qHeader').className=`q-header hdr-${q.op}`;
+  document.getElementById('qBadge').textContent=q.opLabel;
+  document.getElementById('qNum').textContent=`Pergunta ${current+1} de ${total}`;
+  document.getElementById('qText').textContent=q.q;
+  document.getElementById('progressBar').style.width=`${(current/total)*100}%`;
+  document.getElementById('progressLabel').textContent=`${current+1} / ${total}`;
+  const card=document.getElementById('qCard');
+  card.style.animation='none';card.offsetHeight;card.style.animation='';
+  const list=document.getElementById('optionsList');list.innerHTML='';
+  ['A','B','C','D'].forEach((l,i)=>{
+    const btn=document.createElement('button');
+    btn.className='opt-btn';
+    btn.innerHTML=`<span class="opt-letter">${l}</span><span>${q.opts[i]}</span>`;
+    btn.onclick=()=>selectAnswer(i);list.appendChild(btn);
+  });
+  document.getElementById('feedback').className='feedback';
+  document.getElementById('btnNext').className='btn-next';
+}
+
+function selectAnswer(idx){
+  if(answered)return;answered=true;
+  const q=shuffledQ[current],ok=idx===q.correct;
+  userAnswers[current]=idx;
+  document.querySelectorAll('.opt-btn').forEach((btn,i)=>{
+    btn.disabled=true;
+    if(i===q.correct)btn.classList.add('correct');
+    else if(i===idx&&!ok)btn.classList.add('wrong');
+    else btn.classList.add('dimmed');
+  });
+  if(ok){correct++;streak++;maxStreak=Math.max(maxStreak,streak);opStats[q.op].c++;}
+  else{wrong++;streak=0;}
+  const fb=document.getElementById('feedback');
+  fb.className=`feedback ${ok?'correct-fb':'wrong-fb'} show`;
+  document.getElementById('fbIcon').textContent=ok?'✅':'❌';
+  document.getElementById('fbText').innerHTML=`<strong>${ok?'Correto!':'Não foi dessa vez!'}</strong>${q.explain}`;
+  document.getElementById('countCorrect').textContent=correct;
+  document.getElementById('countWrong').textContent=wrong;
+  document.getElementById('streakCount').textContent=streak;
+  const nb=document.getElementById('btnNext');
+  nb.className='btn-next show';
+  nb.textContent=current<shuffledQ.length-1?'Próxima pergunta →':'Ver resultado →';
+}
+
+function nextQuestion(){
+  current++;
+  if(current>=shuffledQ.length)showResult();
+  else{renderQuestion();window.scrollTo({top:0,behavior:'smooth'});}
+}
+
+function showResult(){
+  document.getElementById('quizScreen').style.display='none';
+  document.getElementById('resultScreen').className='result-screen show';
+  const total=shuffledQ.length,pct=Math.round((correct/total)*100),passou=pct>=PASS;
+  const today=new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'});
+  document.getElementById('scorePct').textContent=`${pct}%`;
+  document.getElementById('scoreLabel').textContent=`${correct} de ${total} corretas`;
+  document.getElementById('resCorrect').textContent=correct;
+  document.getElementById('resWrong').textContent=wrong;
+  document.getElementById('resStreak').textContent=maxStreak;
+  document.getElementById('statusBadgeWrap').innerHTML=passou
+    ?`<div class="status-badge aprovado">✅ &nbsp;Aprovado(a) — ${pct}% ≥ 70%</div>`
+    :`<div class="status-badge reprovado">❌ &nbsp;Reprovado(a) — ${pct}% < 70%</div>`;
+  let emoji,title,sub,msg;
+  if(pct===100){emoji='🏆';title='Perfeito! 100%!';sub='Você dominou todos os temas de pré-vendas!';msg='🌟 Nota máxima! Você está completamente pronto(a) para a operação de alto nível.';}
+  else if(pct>=80){emoji='🎯';title='Excelente resultado!';sub='Ótimo domínio das técnicas de pré-vendas.';msg='💪 Muito bem! Você passou com folga. Revise os pontos errados para chegar à perfeição.';}
+  else if(pct>=70){emoji='👍';title='Aprovado(a)!';sub='Você atingiu a nota mínima para aprovação.';msg='✅ Parabéns pela aprovação! Para um desempenho ainda melhor, revise os erros antes das próximas ligações.';}
+  else if(pct>=50){emoji='📚';title='Quase lá!';sub='Faltou pouco para a aprovação.';msg='🔄 Você está perto! Revise os temas onde errou e tente novamente.';}
+  else{emoji='💡';title='Hora de revisar!';sub='O conteúdo precisa de mais atenção.';msg='📋 Recomendamos rever o material de treinamento. Use o filtro por tema para praticar um de cada vez.';}
+  document.getElementById('resultEmoji').textContent=emoji;
+  document.getElementById('resultTitle').textContent=title;
+  document.getElementById('resultSub').textContent=sub;
+  document.getElementById('resultMessage').textContent=msg;
+  document.getElementById('opBreakdown').innerHTML=Object.entries(opStats).map(([op,st])=>{
+    const p=st.t>0?Math.round((st.c/st.t)*100):0,col=OP_COLORS[op]||'#1B7DC4';
+    return`<div class="op-score-row"><div class="op-dot" style="background:${col}"></div><div class="op-score-name">${OP_NAMES[op]||op}</div><div class="op-score-bar-wrap"><div class="op-score-bar" style="width:${p}%;background:${col}"></div></div><div class="op-score-pct" style="color:${col}">${p}%</div></div>`;
+  }).join('');
+  const medals=[
+    {label:'Sem errar',icon:'🏆',earned:wrong===0&&total>=5},
+    {label:'5 seguidas',icon:'🔥',earned:maxStreak>=5},
+    {label:'Expert SPIN',icon:'🔍',earned:(opStats.spin?.c===opStats.spin?.t)&&opStats.spin?.t>0},
+    {label:'Expert Objeções',icon:'🛡️',earned:(opStats.objecoes?.c===opStats.objecoes?.t)&&opStats.objecoes?.t>0},
+    {label:'80%+',icon:'🎯',earned:pct>=80},
+    {label:'Nota máxima',icon:'⭐',earned:pct===100},
+  ];
+  document.getElementById('medalBar').innerHTML=medals.map(m=>`<div class="medal ${m.earned?'earned':''}">${m.icon} ${m.label}</div>`).join('');
+  if(passou){
+    document.getElementById('certBtnWrap').innerHTML=`<button class="btn-cert" onclick="showCert()">🏆 Gerar Certificado</button>`;
+    document.getElementById('certName').textContent=participantName.toUpperCase();
+    document.getElementById('certScore').textContent=`${pct}%`;
+    document.getElementById('certAcertos').textContent=`${correct}/${total}`;
+    document.getElementById('certDate').textContent=today;
+    document.getElementById('previewName').textContent=participantName;
+    document.getElementById('previewScore').textContent=`${pct}% — ${correct}/${total} acertos`;
+    document.getElementById('previewDate').textContent=today;
+  }
+  const letters=['A','B','C','D'];
+  document.getElementById('reviewList').innerHTML=shuffledQ.map((q,i)=>{
+    const ua=userAnswers[i],ok=ua===q.correct,col=OP_COLORS[q.op]||'#1B7DC4';
+    return`<div class="review-item ${ok?'correct-item':'wrong-item'}"><div class="review-op" style="color:${col}">${q.opLabel}</div><div class="review-q">${i+1}. ${q.q}</div><div class="review-a"><span class="tag tag-correct">✓ Correta</span><span>${letters[q.correct]}. ${q.opts[q.correct]}</span></div>${!ok?`<div class="review-a"><span class="tag tag-yours">✗ Sua</span><span>${ua!==null?letters[ua]+'. '+q.opts[ua]:'—'}</span></div>`:''}</div>`;
+  }).join('');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function showCert(){
+  const w=document.getElementById('certPreviewWrap');
+  w.style.display='block';
+  w.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function toggleReview(){
+  const rs=document.getElementById('reviewSection');
+  rs.classList.toggle('show');
+  if(rs.classList.contains('show'))rs.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function retryQuiz(){
+  document.getElementById('resultScreen').className='result-screen';
+  document.getElementById('reviewSection').classList.remove('show');
+  document.getElementById('certPreviewWrap').style.display='none';
+  document.getElementById('certBtnWrap').innerHTML='';
+  document.getElementById('statusBadgeWrap').innerHTML='';
+  const is=document.getElementById('introScreen');
+  is.style.display='block';is.classList.add('show');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
